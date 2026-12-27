@@ -278,15 +278,17 @@
   .xh::before, .xh::after { content: ""; position: absolute; background: var(--accent); box-shadow: 0 0 6px var(--glow), 0 0 0 1px rgba(0,0,0,.6); }
   .xh::before { left: 10px; top: 0; width: 2px; height: 22px; }
   .xh::after  { top: 10px; left: 0; height: 2px; width: 22px; }
-  #freecam { position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%); min-width: 440px; padding: 14px 18px; background: var(--bg); border: 1px solid var(--line-2); border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.6); text-align: center; }
-  .fc-t { font-size: 9.5px; font-weight: 700; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
-  .fc-o { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 10px; }
-  .fc-o span { font-size: 12px; color: var(--text-3); white-space: nowrap; }
-  .fc-o span.c { font-size: 14px; font-weight: 700; color: var(--accent-br); background: var(--accent-soft); border: 1px solid var(--accent-line); padding: 6px 14px; border-radius: 9px; }
-  .fc-s { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); }
+  #freecam { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); min-width: 200px; padding: 16px 20px; background: rgba(12,12,16,.78); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.6); text-align: center; backdrop-filter: blur(6px); }
+  .fc-t { display: none; }
+  .fc-o { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 2px 0 6px; }
+  .fc-o .it { font-size: 15px; font-weight: 700; color: #ffffff; letter-spacing: .3px; text-shadow: 0 1px 2px rgba(0,0,0,.6); white-space: nowrap; opacity: .85; }
+  .fc-o .it.c { color: var(--accent-br); opacity: 1; font-size: 15.5px; display: inline-flex; align-items: center; gap: 10px; }
+  .fc-o .it.c::before { content: "\00AB"; color: var(--accent-br); font-weight: 700; }
+  .fc-o .it.c::after  { content: "\00BB"; color: var(--accent-br); font-weight: 700; }
+  .fc-s { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-2); }
   .fc-s b { color: var(--text); }
   .fc-s i { color: var(--accent); }
-  .fc-k { display: flex; justify-content: center; gap: 14px; margin-top: 12px; font-size: 10.5px; color: var(--text-3); }
+  .fc-k { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.08); font-size: 10px; color: var(--text-3); }
   .fc-k span { display: flex; align-items: center; gap: 5px; }
 
   #fov { position: absolute; left: 50%; top: 50%; border: 1px solid rgba(192,192,192,.75); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.4), inset 0 0 0 1px rgba(0,0,0,.4), 0 0 20px rgba(192,192,192,.15); transform: translate(-50%, -50%); transition: width .15s, height .15s; }
@@ -797,9 +799,13 @@
   /* ===================== FREECAM ===================== */
   function renderFreecam() {
     const fc = state.fc, n = FC_OPTIONS.length;
-    const at = (k) => FC_OPTIONS[((fc.option + k) % n + n) % n];
-    $("fc-opts").innerHTML = `<span>${esc(at(-1))}</span><span class="c">${esc(at(0))}</span><span>${esc(at(1))}</span>`;
-    const cur = at(0);
+    const cur = FC_OPTIONS[fc.option] || FC_OPTIONS[0];
+    let html = "";
+    for (let i = 0; i < n; i++) {
+      const cls = (i === fc.option) ? "it c" : "it";
+      html += `<div class="${cls}">${esc(FC_OPTIONS[i])}</div>`;
+    }
+    $("fc-opts").innerHTML = html;
     let sub = "";
     if (cur === "Shoot Weapon")  sub = `<i class="ph ph-crosshair"></i>Weapon <b>${esc(FC_WEAPONS[fc.weapon - 1] || fc.weapon)}</b>`;
     if (cur === "Shoot Vehicle") sub = `<i class="ph ph-car"></i>Vehicle <b>${esc(FC_VEHICLES[fc.vehicle - 1] || fc.vehicle)}</b>`;
