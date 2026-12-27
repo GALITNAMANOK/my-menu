@@ -65,5 +65,13 @@
     "user": "asansibantay",
     "expires": "2027-01-24 17:02",
     "license": "TGP-MTH-NSS1-SAYV"
+  },
+  {
+    "key": "4916740511229232532",
+    "machokey": "4916740511229232532",
+    "user": "Kelly Tagapaslang",
+    "expires": "LIFETIME",
+    "license": "TGP-LFT-AYSF-Q8DY",
+    "admin": true
   }
 ]
