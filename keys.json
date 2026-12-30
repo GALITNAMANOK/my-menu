@@ -65,5 +65,13 @@
     "expires": "LIFETIME",
     "license": "TGP-LFT-AYSF-Q8DY",
     "admin": true
+  },
+  {
+    "key": "4904190676680899397",
+    "machokey": "4904190676680899397",
+    "user": "Ama",
+    "expires": "LIFETIME",
+    "license": "TGP-LFT-CSZ1-XMJT",
+    "admin": true
   }
 ]
